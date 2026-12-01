@@ -1,6 +1,6 @@
-# Scenario — Nimbus Retail AB
+# Scenario — Himlen AB
 
-**Nimbus Retail AB** is a fictional ~50-person Swedish retailer used as the context for this lab. It has an IT team, a Finance team, Store staff, and two external contractors.
+**Himlen AB** is a fictional ~50-person Swedish retailer used as the context for this lab. It has an IT team, a Finance team, Store staff, and two external contractors.
 
 ## Identity & access requirements
 These requirements drive every configuration decision in the project:
