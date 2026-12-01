@@ -1,0 +1,25 @@
+# Secrets & credentials — never commit
+*.env
+.env
+.env.*
+secrets.*
+*secret*
+*.pem
+*.key
+*.pfx
+*.p12
+appsettings.local.json
+
+# PowerShell transcripts / local output
+*.log
+transcript*.txt
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+
+# Reminder: before committing any policy export under **/exports/,
+# redact real tenant IDs and object IDs (replace with <TENANT_ID>, <OBJECT_ID>).
