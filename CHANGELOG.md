@@ -2,6 +2,13 @@
 
 A day-by-day log of this IAM lab. Each entry maps to the project roadmap.
 
+## Day 2 — 2026-12-03 — Users created & licensed
+- Created **15 Himlen AB users** across IT, Finance, Store, HR, and external Contractors using a Microsoft Graph PowerShell script (`automation/New-BulkUsers.ps1`).
+- Set **usage location (Sweden)**, department, and job title on each; temporary password with forced change at first sign-in.
+- Assigned **Microsoft Entra ID P2** licenses to all users via the script.
+- Documented the roster in `identity/users-groups.md`.
+- *Automation note:* the same script is the Day 6 "bulk onboarding" deliverable — turning a manual, 15-click task into one repeatable run.
+
 ## Day 1 — 2026-12-02 — Tenant confirmed, portal orientation
 - Confirmed Global Administrator sign-in to the lab tenant (**Himlen AB**) and located the Tenant ID.
 - Portal orientation completed — found and reviewed: Users, Groups, Roles & admins, Conditional Access, Identity Protection, Password reset, Identity Governance (PIM / Access reviews / Entitlement management), Enterprise applications, and Sign-in / Audit logs.
@@ -18,4 +25,4 @@ A day-by-day log of this IAM lab. Each entry maps to the project roadmap.
 - `Connect-MgGraph` can default (via WAM) to a **personal Microsoft account**; always pass `-TenantId` and sign in with the **organizational Global Admin** so `Get-MgContext` resolves the correct tenant.
 - The Entra admin center menu is reorganized periodically — the **top search bar** is the reliable way to reach any service (Conditional Access, Identity Governance, etc.).
 
-_Next: Day 2 — create the Himlen AB users (with usage location and P2 licensing)._
+_Next: Day 3 — create security groups and a dynamic group._

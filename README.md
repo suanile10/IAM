@@ -2,7 +2,7 @@
 
 A hands-on portfolio project building, securing, automating, and documenting a real **Microsoft Entra ID** identity environment for a fictional company, **Himlen AB**. Built over 30 days as evidence of practical **IAM / Identity & Access Administrator** skills.
 
-> 🚧 **Status:** In progress — Week 1 (Day 1 complete). Updated daily.
+> 🚧 **Status:** In progress — Week 1 (Day 2 complete). Updated daily.
 
 ## Objective
 Design and operate a least-privilege, **Zero Trust**-aligned identity environment covering the full identity lifecycle: identity, authentication, access control, identity protection, application SSO, and identity governance (PIM, access reviews, access packages). Everything is configured in an isolated lab tenant and documented with the reasoning behind each decision.
