@@ -1,6 +1,6 @@
 # Users & Groups
 
-**Status:** 🟢 Users created (Day 2) · 🔲 Groups planned (Day 3)
+**Status:** 🟢 Users created (Day 2) · 🟢 Groups created (Day 3)
 **SC-300 domain:** Implement and manage user identities
 
 ## Users — Himlen AB
@@ -27,4 +27,11 @@ Created with `automation/New-BulkUsers.ps1`. Every user has **usage location = S
 Plus two admin accounts: the **Global Administrator** and a **break-glass** emergency admin (to be excluded from Conditional Access in Week 2).
 
 ## Groups
-_To be documented on Day 3 — assigned security groups (`Finance-All`, `IT-Admins`, `Store-Staff`) and a dynamic group driven by the `department` attribute._
+Created with `automation/New-Groups.ps1`. Dynamic groups auto-populate from the `department` attribute (a Microsoft Entra ID P2 feature).
+
+| Group | Type | Membership |
+|---|---|---|
+| IT-Admins | Assigned | Anna Lindqvist, Erik Johansson, Johan Berg |
+| Finance-Dept | Dynamic | `user.department -eq "Finance"` → 3 users |
+| Store-Staff | Dynamic | `user.department -eq "Store"` → 5 users |
+| Contractors | Dynamic | `user.department -eq "Contractors"` → 2 users |

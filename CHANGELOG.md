@@ -2,6 +2,15 @@
 
 A day-by-day log of this IAM lab. Each entry maps to the project roadmap.
 
+## Day 4 — 2026-12-05 — Administrative units + scoped RBAC
+- Created 5 department administrative units (IT, Finance, Store Staff, HR, Contractors) with scoped **User Administrator** delegation (department head; IT Support for contractors).
+- Demonstrated least privilege: each admin manages only their own unit, not the tenant.
+- Noted restricted-management AUs as the lockdown counterpart for protecting sensitive accounts.
+
+## Day 3 — 2026-12-05 — Groups created (assigned + dynamic)
+- Created 1 assigned group (IT-Admins) and 3 dynamic groups (Finance-Dept, Store-Staff, Contractors) via `automation/New-Groups.ps1`.
+- Dynamic membership is driven by the `department` attribute — self-maintaining groups, a P2 feature.
+
 ## Day 2 — 2026-12-03 — Users created & licensed
 - Created **15 Himlen AB users** across IT, Finance, Store, HR, and external Contractors using a Microsoft Graph PowerShell script (`automation/New-BulkUsers.ps1`).
 - Set **usage location (Sweden)**, department, and job title on each; temporary password with forced change at first sign-in.
@@ -25,4 +34,4 @@ A day-by-day log of this IAM lab. Each entry maps to the project roadmap.
 - `Connect-MgGraph` can default (via WAM) to a **personal Microsoft account**; always pass `-TenantId` and sign in with the **organizational Global Admin** so `Get-MgContext` resolves the correct tenant.
 - The Entra admin center menu is reorganized periodically — the **top search bar** is the reliable way to reach any service (Conditional Access, Identity Governance, etc.).
 
-_Next: Day 3 — create security groups and a dynamic group._
+_Next: Day 5 — enable and test self-service password reset (SSPR)._
