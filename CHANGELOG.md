@@ -2,6 +2,12 @@
 
 A day-by-day log of this IAM lab. Each entry maps to the project roadmap.
 
+## Day 5 — 2026-12-06 — Self-Service Password Reset (SSPR)
+- Enabled SSPR (piloted on Finance-Dept, validated tenant-wide), configured **Email** as the reset method, and required registration at sign-in.
+- **Successfully reset a test user's password end-to-end** (Sofia Andersson) — evidence in `docs/screenshots/`.
+- Troubleshot the modern passwordless-first policy: resolved "contact your administrator" (scope/propagation) and "you haven't registered for password reset" (a passkey is a *sign-in* method, not a *reset* method) by enabling and registering Email.
+- See `docs/PROJECT-STORY.md` for the plain-English write-up of the whole week.
+
 ## Day 4 — 2026-12-05 — Administrative units + scoped RBAC
 - Created 5 department administrative units (IT, Finance, Store Staff, HR, Contractors) with scoped **User Administrator** delegation (department head; IT Support for contractors).
 - Demonstrated least privilege: each admin manages only their own unit, not the tenant.
@@ -32,6 +38,7 @@ A day-by-day log of this IAM lab. Each entry maps to the project roadmap.
 ## Lessons learned (so far)
 - A brand-new free Entra tenant **throttles premium trials (P2) for ~24–48h** as an anti-fraud measure; activation succeeded once the tenant had aged and a billing profile was attached.
 - `Connect-MgGraph` can default (via WAM) to a **personal Microsoft account**; always pass `-TenantId` and sign in with the **organizational Global Admin** so `Get-MgContext` resolves the correct tenant.
-- The Entra admin center menu is reorganized periodically — the **top search bar** is the reliable way to reach any service (Conditional Access, Identity Governance, etc.).
+- The Entra admin center menu is reorganized periodically — the **top search bar** is the reliable way to reach any service.
+- **Sign-in methods are not reset methods:** passkeys/Authenticator are for signing in; email/phone are for SSPR.
 
-_Next: Day 5 — enable and test self-service password reset (SSPR)._
+_Next: Day 6 — document the bulk-user automation; Day 7 — architecture write-up to close Week 1._
