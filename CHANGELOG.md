@@ -2,6 +2,10 @@
 
 A day-by-day log of this IAM lab. Each entry maps to the project roadmap.
 
+## Day 6 — 2026-12-07 — Automation & licensing documented
+- Documented the tenant licensing model (Free vs P1 vs P2) and exactly what P2 unlocks for the project (`identity/licensing.md`).
+- Consolidated the three Graph PowerShell automation scripts in `automation/README.md` (`New-BulkUsers`, `New-Groups`, `New-AdminUnits`) — the bulk-onboarding deliverable, built and used across Days 2-4.
+
 ## Day 5 — 2026-12-06 — Self-Service Password Reset (SSPR)
 - Enabled SSPR (piloted on Finance-Dept, validated tenant-wide), configured **Email** as the reset method, and required registration at sign-in.
 - **Successfully reset a test user's password end-to-end** (Sofia Andersson) — evidence in `docs/screenshots/`.
@@ -22,11 +26,10 @@ A day-by-day log of this IAM lab. Each entry maps to the project roadmap.
 - Set **usage location (Sweden)**, department, and job title on each; temporary password with forced change at first sign-in.
 - Assigned **Microsoft Entra ID P2** licenses to all users via the script.
 - Documented the roster in `identity/users-groups.md`.
-- *Automation note:* the same script is the Day 6 "bulk onboarding" deliverable — turning a manual, 15-click task into one repeatable run.
 
 ## Day 1 — 2026-12-02 — Tenant confirmed, portal orientation
 - Confirmed Global Administrator sign-in to the lab tenant (**Himlen AB**) and located the Tenant ID.
-- Portal orientation completed — found and reviewed: Users, Groups, Roles & admins, Conditional Access, Identity Protection, Password reset, Identity Governance (PIM / Access reviews / Entitlement management), Enterprise applications, and Sign-in / Audit logs.
+- Portal orientation completed across Users, Groups, Roles & admins, Conditional Access, Identity Protection, Password reset, Identity Governance, Enterprise applications, and Sign-in / Audit logs.
 - Reviewed the scenario (`docs/00-scenario.md`) and aligned the lab company name to the tenant (Himlen AB).
 
 ## Day 0 — 2026-12-01 — Environment setup (complete)
@@ -36,9 +39,9 @@ A day-by-day log of this IAM lab. Each entry maps to the project roadmap.
 - Initialized this GitHub repository and the project scaffold.
 
 ## Lessons learned (so far)
-- A brand-new free Entra tenant **throttles premium trials (P2) for ~24–48h** as an anti-fraud measure; activation succeeded once the tenant had aged and a billing profile was attached.
-- `Connect-MgGraph` can default (via WAM) to a **personal Microsoft account**; always pass `-TenantId` and sign in with the **organizational Global Admin** so `Get-MgContext` resolves the correct tenant.
+- A brand-new free Entra tenant **throttles premium trials (P2) for ~24-48h** as an anti-fraud measure; activation succeeded once the tenant had aged and a billing profile was attached.
+- `Connect-MgGraph` can default (via WAM) to a **personal Microsoft account**; always pass `-TenantId` and sign in with the **organizational Global Admin**.
 - The Entra admin center menu is reorganized periodically — the **top search bar** is the reliable way to reach any service.
 - **Sign-in methods are not reset methods:** passkeys/Authenticator are for signing in; email/phone are for SSPR.
 
-_Next: Day 6 — document the bulk-user automation; Day 7 — architecture write-up to close Week 1._
+_Next: Day 7 — architecture diagram + write-up to close Week 1._
