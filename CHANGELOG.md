@@ -2,9 +2,14 @@
 
 A day-by-day log of this IAM lab. Each entry maps to the project roadmap.
 
+## Day 7 — 2026-12-07 — Architecture write-up (Week 1 closed)
+- Produced an architecture diagram (`docs/screenshots/architecture.svg`) showing the tenant, admins, department administrative units with scoped admins, groups, SSPR, and licensing.
+- Wrote `docs/01-architecture.md` tying the whole Week 1 design together.
+- **Week 1 complete:** identity foundation, groups, delegation, and self-service are all built, automated where sensible, and documented.
+
 ## Day 6 — 2026-12-07 — Automation & licensing documented
 - Documented the tenant licensing model (Free vs P1 vs P2) and exactly what P2 unlocks for the project (`identity/licensing.md`).
-- Consolidated the three Graph PowerShell automation scripts in `automation/README.md` (`New-BulkUsers`, `New-Groups`, `New-AdminUnits`) — the bulk-onboarding deliverable, built and used across Days 2-4.
+- Consolidated the three Graph PowerShell automation scripts in `automation/README.md` (`New-BulkUsers`, `New-Groups`, `New-AdminUnits`).
 
 ## Day 5 — 2026-12-06 — Self-Service Password Reset (SSPR)
 - Enabled SSPR (piloted on Finance-Dept, validated tenant-wide), configured **Email** as the reset method, and required registration at sign-in.
@@ -13,7 +18,7 @@ A day-by-day log of this IAM lab. Each entry maps to the project roadmap.
 - See `docs/PROJECT-STORY.md` for the plain-English write-up of the whole week.
 
 ## Day 4 — 2026-12-05 — Administrative units + scoped RBAC
-- Created 5 department administrative units (IT, Finance, Store Staff, HR, Contractors) with scoped **User Administrator** delegation (department head; IT Support for contractors).
+- Created 5 department administrative units with scoped **User Administrator** delegation (department head; IT Support for contractors).
 - Demonstrated least privilege: each admin manages only their own unit, not the tenant.
 - Noted restricted-management AUs as the lockdown counterpart for protecting sensitive accounts.
 
@@ -25,11 +30,10 @@ A day-by-day log of this IAM lab. Each entry maps to the project roadmap.
 - Created **15 Himlen AB users** across IT, Finance, Store, HR, and external Contractors using a Microsoft Graph PowerShell script (`automation/New-BulkUsers.ps1`).
 - Set **usage location (Sweden)**, department, and job title on each; temporary password with forced change at first sign-in.
 - Assigned **Microsoft Entra ID P2** licenses to all users via the script.
-- Documented the roster in `identity/users-groups.md`.
 
 ## Day 1 — 2026-12-02 — Tenant confirmed, portal orientation
 - Confirmed Global Administrator sign-in to the lab tenant (**Himlen AB**) and located the Tenant ID.
-- Portal orientation completed across Users, Groups, Roles & admins, Conditional Access, Identity Protection, Password reset, Identity Governance, Enterprise applications, and Sign-in / Audit logs.
+- Portal orientation across Users, Groups, Roles & admins, Conditional Access, Identity Protection, Password reset, Identity Governance, Enterprise applications, and Sign-in / Audit logs.
 - Reviewed the scenario (`docs/00-scenario.md`) and aligned the lab company name to the tenant (Himlen AB).
 
 ## Day 0 — 2026-12-01 — Environment setup (complete)
@@ -38,10 +42,10 @@ A day-by-day log of this IAM lab. Each entry maps to the project roadmap.
 - Installed the **Microsoft Graph PowerShell SDK** (v2.41.2) and connected with `Connect-MgGraph`.
 - Initialized this GitHub repository and the project scaffold.
 
-## Lessons learned (so far)
-- A brand-new free Entra tenant **throttles premium trials (P2) for ~24-48h** as an anti-fraud measure; activation succeeded once the tenant had aged and a billing profile was attached.
+## Lessons learned
+- A brand-new free Entra tenant **throttles premium trials (P2) for ~24-48h**; it activated once the tenant aged and a billing profile was attached.
 - `Connect-MgGraph` can default (via WAM) to a **personal Microsoft account**; always pass `-TenantId` and sign in with the **organizational Global Admin**.
-- The Entra admin center menu is reorganized periodically — the **top search bar** is the reliable way to reach any service.
+- The Entra admin center menu is reorganized often — the **top search bar** is the reliable way to reach any service.
 - **Sign-in methods are not reset methods:** passkeys/Authenticator are for signing in; email/phone are for SSPR.
 
-_Next: Day 7 — architecture diagram + write-up to close Week 1._
+_Next: Week 2 — Conditional Access (require MFA, block legacy auth, device/location conditions)._

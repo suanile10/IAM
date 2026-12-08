@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 520" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="1100" height="520" fill="#ffffff"/>
+  <text x="550" y="38" text-anchor="middle" font-size="24" font-weight="700" fill="#1a202c">Himlen AB — Microsoft Entra ID Architecture</text>
+  <text x="550" y="62" text-anchor="middle" font-size="13" fill="#4a5568">Workforce tenant · Entra ID P2 · 15 users · least-privilege delegation</text>
+
+  <text x="550" y="92" text-anchor="middle" font-size="12" font-weight="600" fill="#2d3748">Tenant administrators</text>
+  <rect x="300" y="100" width="220" height="40" rx="6" fill="#0b5cab"/>
+  <text x="410" y="125" text-anchor="middle" font-size="13" font-weight="600" fill="#ffffff">Global Administrator</text>
+  <rect x="560" y="100" width="240" height="40" rx="6" fill="#ffffff" stroke="#c05621" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="680" y="119" text-anchor="middle" font-size="12" font-weight="600" fill="#c05621">Break-glass Admin</text>
+  <text x="680" y="133" text-anchor="middle" font-size="10" fill="#c05621">(emergency · excluded from CA)</text>
+
+  <text x="550" y="170" text-anchor="middle" font-size="12" font-weight="600" fill="#2d3748">Departments — administrative units with scoped User Administrators</text>
+
+  <!-- IT -->
+  <rect x="20" y="180" width="200" height="34" rx="6" fill="#0b5cab"/>
+  <text x="120" y="202" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">IT</text>
+  <rect x="20" y="214" width="200" height="172" fill="#f7fafc" stroke="#cbd5e0"/>
+  <text x="34" y="238" font-size="12" fill="#2d3748">Admin unit: IT</text>
+  <text x="34" y="262" font-size="11" fill="#718096">Scoped admin</text>
+  <text x="34" y="280" font-size="13" font-weight="700" fill="#1a202c">Anna Lindqvist</text>
+  <text x="34" y="298" font-size="10" fill="#718096">(User Administrator)</text>
+  <text x="34" y="326" font-size="12" fill="#2d3748">Users: 3</text>
+  <text x="34" y="350" font-size="12" fill="#2d3748">Group: IT-Admins</text>
+  <text x="34" y="368" font-size="11" fill="#718096">Assigned</text>
+
+  <!-- Finance -->
+  <rect x="235" y="180" width="200" height="34" rx="6" fill="#107c41"/>
+  <text x="335" y="202" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">Finance</text>
+  <rect x="235" y="214" width="200" height="172" fill="#f7fafc" stroke="#cbd5e0"/>
+  <text x="249" y="238" font-size="12" fill="#2d3748">Admin unit: Finance</text>
+  <text x="249" y="262" font-size="11" fill="#718096">Scoped admin</text>
+  <text x="249" y="280" font-size="13" font-weight="700" fill="#1a202c">Karin Svensson</text>
+  <text x="249" y="298" font-size="10" fill="#718096">(User Administrator)</text>
+  <text x="249" y="326" font-size="12" fill="#2d3748">Users: 3</text>
+  <text x="249" y="350" font-size="12" fill="#2d3748">Group: Finance-Dept</text>
+  <text x="249" y="368" font-size="11" fill="#718096">Dynamic (department)</text>
+
+  <!-- Store -->
+  <rect x="450" y="180" width="200" height="34" rx="6" fill="#c05621"/>
+  <text x="550" y="202" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">Store</text>
+  <rect x="450" y="214" width="200" height="172" fill="#f7fafc" stroke="#cbd5e0"/>
+  <text x="464" y="238" font-size="12" fill="#2d3748">Admin unit: Store Staff</text>
+  <text x="464" y="262" font-size="11" fill="#718096">Scoped admin</text>
+  <text x="464" y="280" font-size="13" font-weight="700" fill="#1a202c">Maja Persson</text>
+  <text x="464" y="298" font-size="10" fill="#718096">(User Administrator)</text>
+  <text x="464" y="326" font-size="12" fill="#2d3748">Users: 5</text>
+  <text x="464" y="350" font-size="12" fill="#2d3748">Group: Store-Staff</text>
+  <text x="464" y="368" font-size="11" fill="#718096">Dynamic (department)</text>
+
+  <!-- HR -->
+  <rect x="665" y="180" width="200" height="34" rx="6" fill="#6b46c1"/>
+  <text x="765" y="202" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">HR</text>
+  <rect x="665" y="214" width="200" height="172" fill="#f7fafc" stroke="#cbd5e0"/>
+  <text x="679" y="238" font-size="12" fill="#2d3748">Admin unit: HR</text>
+  <text x="679" y="262" font-size="11" fill="#718096">Scoped admin</text>
+  <text x="679" y="280" font-size="13" font-weight="700" fill="#1a202c">Henrik Larsson</text>
+  <text x="679" y="298" font-size="10" fill="#718096">(User Administrator)</text>
+  <text x="679" y="326" font-size="12" fill="#2d3748">Users: 2</text>
+  <text x="679" y="350" font-size="12" fill="#2d3748">Group: —</text>
+  <text x="679" y="368" font-size="11" fill="#718096">(no security group)</text>
+
+  <!-- Contractors -->
+  <rect x="880" y="180" width="200" height="34" rx="6" fill="#4a5568"/>
+  <text x="980" y="202" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">Contractors</text>
+  <rect x="880" y="214" width="200" height="172" fill="#f7fafc" stroke="#cbd5e0"/>
+  <text x="894" y="238" font-size="12" fill="#2d3748">Admin unit: Contractors</text>
+  <text x="894" y="262" font-size="11" fill="#718096">Scoped admin</text>
+  <text x="894" y="280" font-size="13" font-weight="700" fill="#1a202c">Johan Berg</text>
+  <text x="894" y="298" font-size="10" fill="#718096">(User Admin · IT Support)</text>
+  <text x="894" y="326" font-size="12" fill="#2d3748">Users: 2 (external)</text>
+  <text x="894" y="350" font-size="12" fill="#2d3748">Group: Contractors</text>
+  <text x="894" y="368" font-size="11" fill="#718096">Dynamic (department)</text>
+
+  <rect x="20" y="410" width="1060" height="36" rx="6" fill="#edf2f7"/>
+  <text x="34" y="433" font-size="13" fill="#2d3748"><tspan font-weight="700">Self-Service Password Reset:</tspan> Email method · piloted on Finance, then validated tenant-wide</text>
+  <rect x="20" y="456" width="1060" height="36" rx="6" fill="#edf2f7"/>
+  <text x="34" y="479" font-size="13" fill="#2d3748"><tspan font-weight="700">Licensing:</tspan> Microsoft Entra ID P2 assigned to all users · dynamic groups &amp; admin units require P1/P2</text>
+</svg>
