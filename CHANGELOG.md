@@ -2,13 +2,18 @@
 
 A day-by-day log of this IAM lab. Each entry maps to the project roadmap.
 
+## Day 8 — 2026-12-09 — Week 2 start: Zero Trust framing + break-glass account
+- Created an emergency **break-glass Global Administrator** account to be excluded from all Conditional Access policies — the safety net built *before* any policy that could lock the tenant out.
+- Documented the **Zero Trust** principle ("never trust, always verify") that Week 2's Conditional Access policies enforce.
+- Noted break-glass hardening: long offline-stored password, excluded from CA, separate strong MFA, monitored sign-ins, and the enterprise practice of keeping two such accounts.
+
 ## Day 7 — 2026-12-07 — Architecture write-up (Week 1 closed)
 - Produced an architecture diagram (`docs/screenshots/architecture.svg`) showing the tenant, admins, department administrative units with scoped admins, groups, SSPR, and licensing.
 - Wrote `docs/01-architecture.md` tying the whole Week 1 design together.
-- **Week 1 complete:** identity foundation, groups, delegation, and self-service are all built, automated where sensible, and documented.
+- **Week 1 complete:** identity foundation, groups, delegation, and self-service all built, automated where sensible, and documented.
 
 ## Day 6 — 2026-12-07 — Automation & licensing documented
-- Documented the tenant licensing model (Free vs P1 vs P2) and exactly what P2 unlocks for the project (`identity/licensing.md`).
+- Documented the tenant licensing model (Free vs P1 vs P2) and exactly what P2 unlocks (`identity/licensing.md`).
 - Consolidated the three Graph PowerShell automation scripts in `automation/README.md` (`New-BulkUsers`, `New-Groups`, `New-AdminUnits`).
 
 ## Day 5 — 2026-12-06 — Self-Service Password Reset (SSPR)
@@ -47,5 +52,6 @@ A day-by-day log of this IAM lab. Each entry maps to the project roadmap.
 - `Connect-MgGraph` can default (via WAM) to a **personal Microsoft account**; always pass `-TenantId` and sign in with the **organizational Global Admin**.
 - The Entra admin center menu is reorganized often — the **top search bar** is the reliable way to reach any service.
 - **Sign-in methods are not reset methods:** passkeys/Authenticator are for signing in; email/phone are for SSPR.
+- **Build the break-glass account before any Conditional Access policy** — CA can lock out the whole tenant, and an excluded emergency admin is the only guaranteed way back in.
 
-_Next: Week 2 — Conditional Access (require MFA, block legacy auth, device/location conditions)._
+_Next: Day 9 — configure and test MFA._
