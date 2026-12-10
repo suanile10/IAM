@@ -2,6 +2,11 @@
 
 A day-by-day log of this IAM lab. Each entry maps to the project roadmap.
 
+## Day 9 — 2026-12-10 — MFA model chosen (Conditional Access)
+- Compared the three MFA enforcement models (Security Defaults vs per-user MFA vs Conditional Access) and chose **Conditional Access** for its granularity.
+- **Disabled Security Defaults** — they are mutually exclusive with Conditional Access — clearing the way for Day 10's CA policies.
+- Confirmed phishing-resistant methods (Microsoft Authenticator, Passkey) are enabled for users to satisfy MFA.
+
 ## Day 8 — 2026-12-09 — Week 2 start: Zero Trust framing + break-glass account
 - Created an emergency **break-glass Global Administrator** account to be excluded from all Conditional Access policies — the safety net built *before* any policy that could lock the tenant out.
 - Documented the **Zero Trust** principle ("never trust, always verify") that Week 2's Conditional Access policies enforce.
@@ -14,7 +19,7 @@ A day-by-day log of this IAM lab. Each entry maps to the project roadmap.
 
 ## Day 6 — 2026-12-07 — Automation & licensing documented
 - Documented the tenant licensing model (Free vs P1 vs P2) and exactly what P2 unlocks (`identity/licensing.md`).
-- Consolidated the three Graph PowerShell automation scripts in `automation/README.md` (`New-BulkUsers`, `New-Groups`, `New-AdminUnits`).
+- Consolidated the three Graph PowerShell automation scripts in `automation/README.md`.
 
 ## Day 5 — 2026-12-06 — Self-Service Password Reset (SSPR)
 - Enabled SSPR (piloted on Finance-Dept, validated tenant-wide), configured **Email** as the reset method, and required registration at sign-in.
@@ -53,5 +58,6 @@ A day-by-day log of this IAM lab. Each entry maps to the project roadmap.
 - The Entra admin center menu is reorganized often — the **top search bar** is the reliable way to reach any service.
 - **Sign-in methods are not reset methods:** passkeys/Authenticator are for signing in; email/phone are for SSPR.
 - **Build the break-glass account before any Conditional Access policy** — CA can lock out the whole tenant, and an excluded emergency admin is the only guaranteed way back in.
+- **Security Defaults and Conditional Access are mutually exclusive** — disable Security Defaults before building CA policies. (Security Defaults lives inside Entra ID → Properties, not its own page.)
 
-_Next: Day 9 — configure and test MFA._
+_Next: Day 10 — first Conditional Access policy (require MFA for admins, break-glass excluded)._
