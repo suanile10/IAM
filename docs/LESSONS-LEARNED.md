@@ -12,7 +12,8 @@ A running, day-by-day record of every problem hit during this lab — what went 
 | 5 | **Security questions / SMS never offered** at registration | The converged authentication methods policy retires security questions, and SMS was disabled | Used **Email**, which was enabled in the policy | Modern Entra is passwordless-first; available methods are governed by the converged policy |
 | 8 | Risk of locking the whole tenant out with Conditional Access | CA policies can lock everyone out | Created a **break-glass admin excluded from CA** *before* building any policy | Build the safety net first |
 | 9 | Couldn't build CA-based MFA | **Security Defaults was on** (mutually exclusive with CA) | Disabled Security Defaults (under Entra ID → Properties) | Security Defaults and Conditional Access can't both run |
-| 10 | Lars's **temporary password was rejected** | It had already been changed in an earlier test | Admin-reset the password to a fresh temporary one | — |
+| 10 | Lars's **temporary password was rejected** | It had already been changed in an earlier test | Admin-reset the password to a fresh temporary one | Admin password reset clears a stuck account state |
 | 10 | **MFA text code never arrived** | SMS was sent to a non-real lab phone number | Switched to **Email / Authenticator** | Use Authenticator or Email for MFA testing in a lab |
+| 11 | A **normal browser sign-in got blocked** right after creating the block-legacy-auth policy ("You cannot access this right now") | The Grant was **Block access** but the **Client apps condition was left unconfigured**, so the Block applied to *all* client apps, not just legacy | Set **Conditions → Client apps** to only **Exchange ActiveSync + Other clients** | A "Block access" policy with no Client-apps scope blocks everything — scope block policies tightly, and keep the break-glass account for exactly this |
 
 _This log is updated every day alongside the changelog._

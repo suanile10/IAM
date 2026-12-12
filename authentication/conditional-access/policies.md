@@ -17,10 +17,18 @@ An emergency **break-glass Global Administrator** account is **excluded from eve
 - **Target resources:** All resources (all cloud apps).
 - **Grant control:** Require multifactor authentication.
 - **State:** On.
-- **Test result:** signed in as a normal user (Lars Nilsson) in a private window → the policy **forced MFA registration** before granting access → completed via Authenticator / Email → access granted. Evidence in `docs/screenshots/`.
-- **Best practice note:** in production, start a new policy in **Report-only**, confirm in the sign-in logs that it applies to the intended users, then switch to On. The break-glass exclusion is what makes going straight to On acceptable in a lab.
+- **Test result:** signed in as a normal user (Lars Nilsson) → the policy **forced MFA registration** before granting access. Evidence in `docs/screenshots/`.
+- **Best practice:** start a new policy in **Report-only**, confirm in the sign-in logs, then switch to On. The break-glass exclusion makes going straight to On acceptable in a lab.
 
-### CA02 — Block legacy authentication  🔲 (Day 11)
+### CA02 — Block legacy authentication  ✅ (Day 11)
+- **Purpose:** block legacy protocols (POP, IMAP, SMTP, basic-auth ActiveSync) that cannot perform MFA and are the main vector for password-spray attacks.
+- **Assignments:** Include **All users**; **Exclude** the break-glass account.
+- **Target resources:** All resources.
+- **Conditions → Client apps:** **Exchange ActiveSync clients** + **Other clients** only (legacy).
+- **Grant control:** Block access.
+- **State:** On.
+- **Test & fix:** the first attempt blocked **all** sign-ins — a normal browser login got "You cannot access this right now" — because the **Client apps condition was left unconfigured**, so the Block applied to every client. Fixed by scoping Client apps to the two legacy options; the modern browser sign-in (Lars Nilsson) then succeeded while legacy stays blocked.
+
 ### CA03 — Device / location conditions  🔲 (Day 12)
 ### Risk-based policies  🔲 (Week 3, Identity Protection)
 
