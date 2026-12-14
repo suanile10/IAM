@@ -2,14 +2,15 @@
 
 A day-by-day log of this IAM lab. Each entry maps to the project roadmap.
 
+## Day 13 — 2026-12-14 — Passwordless & authentication strengths
+- Reviewed the three built-in authentication strengths (MFA / Passwordless MFA / Phishing-resistant MFA) and the passwordless methods already enabled.
+- Built **CA04 — Require phishing-resistant MFA for admins** in **Report-only** (evaluates without enforcing, since admins have no passkeys yet) — a strict control piloted the safe way.
+
 ## Day 12 — 2026-12-14 — CA03: location-based access + device conditions
-- Created a named location **"Allowed countries (Sweden)"** and built **CA03 — Block access from outside allowed countries** (Include Any location, Exclude Sweden; Block access); set to On.
-- Caught and fixed a **reversed include/exclude** (it was set to block *from* Sweden). (Logged in `docs/LESSONS-LEARNED.md`.)
-- Documented device-based controls (compliant/hybrid-joined device, device platforms, filters) as the next step once Intune/MDM is in place.
-- **Core Conditional Access set complete:** CA01 (MFA) · CA02 (block legacy) · CA03 (location).
+- Named location **"Allowed countries (Sweden)"** + **CA03 — Block access from outside allowed countries** (Include Any, Exclude Sweden; Block). Fixed a reversed include/exclude. **Core CA set complete** (CA01/CA02/CA03).
 
 ## Day 11 — 2026-12-12 — CA02: block legacy authentication
-- Built **CA02 — Block legacy authentication**; hit and fixed an over-broad block (Client apps unconfigured). Verified modern sign-in works, legacy blocked.
+- **CA02 — Block legacy authentication**; hit and fixed an over-broad block (Client apps unconfigured).
 
 ## Day 10 — 2026-12-11 — First Conditional Access policy (CA01: require MFA)
 - Built and **tested** **CA01 — Require MFA for all users** (break-glass excluded). Prepared a Terms of Use PDF for Day 26.
@@ -51,6 +52,7 @@ A day-by-day log of this IAM lab. Each entry maps to the project roadmap.
 - **Sign-in methods ≠ reset methods.**
 - **Build the break-glass account before any CA policy.**
 - **Security Defaults and Conditional Access are mutually exclusive.**
-- **Scope Block policies tightly** — an unscoped block blocks everything; and in a "block outside X" policy, Include Any / Exclude X (direction matters).
+- **Scope Block policies tightly**, and mind include/exclude direction ("block outside X" = Include Any / Exclude X).
+- **Pilot strict controls in Report-only** before enforcing (e.g. phishing-resistant MFA before passkeys are registered).
 
-_Next: Day 13 — passwordless & authentication strengths._
+_Next: Day 14 — export CA policies to JSON (Get-CAPolicyReport.ps1); close Week 2._
