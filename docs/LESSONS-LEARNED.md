@@ -4,17 +4,20 @@ A running, day-by-day record of every problem hit during this lab — what went 
 
 | Day | What went wrong | Root cause | How it was fixed | Lesson |
 |---|---|---|---|---|
-| 0 | Entra ID **P2 trial "Activate" was greyed out** | New tenants are throttled for ~24–48h as anti-fraud | Waited a day and attached a billing profile, then it activated | New accounts are throttled — patience, not force |
-| 0 | PowerShell **signed into a personal account**; `Get-MgContext` came back empty | WAM defaulted to a personal Microsoft account | Reconnected with `-TenantId` and the org Global Admin | Always name the tenant in automation |
-| 1–10 | **Couldn't find services** in the menu (Security defaults, Conditional Access…) | The Entra admin center menu is reorganized often | Used the **top search bar**; learned CA lives under **Entra ID → Conditional Access** and Security Defaults under **Entra ID → Properties** | Use search, not the menu — Microsoft moves things |
-| 5 | SSPR reset: **"Contact your administrator"** | User not yet in scope / settings not propagated | Widened the SSPR scope to All and waited for propagation | Settings take time to apply — "broken" is often "not propagated yet" |
-| 5 | SSPR reset: **"You haven't registered for password reset"** | The account only had passkey / Authenticator (sign-in methods) | Registered **Email**, a reset-capable method | Sign-in methods are **not** reset methods |
-| 5 | **Security questions / SMS never offered** at registration | The converged authentication methods policy retires security questions, and SMS was disabled | Used **Email**, which was enabled in the policy | Modern Entra is passwordless-first; available methods are governed by the converged policy |
-| 8 | Risk of locking the whole tenant out with Conditional Access | CA policies can lock everyone out | Created a **break-glass admin excluded from CA** *before* building any policy | Build the safety net first |
-| 9 | Couldn't build CA-based MFA | **Security Defaults was on** (mutually exclusive with CA) | Disabled Security Defaults (under Entra ID → Properties) | Security Defaults and Conditional Access can't both run |
-| 10 | Lars's **temporary password was rejected** | It had already been changed in an earlier test | Admin-reset the password to a fresh temporary one | Admin password reset clears a stuck account state |
-| 10 | **MFA text code never arrived** | SMS was sent to a non-real lab phone number | Switched to **Email / Authenticator** | Use Authenticator or Email for MFA testing in a lab |
-| 11 | A **normal browser sign-in got blocked** after creating the block-legacy-auth policy | The Grant was **Block access** but the **Client apps condition was unconfigured**, so it applied to *all* clients | Scoped **Conditions → Client apps** to only Exchange ActiveSync + Other clients | A Block policy with no client-app scope blocks everything — scope block policies tightly |
-| 12 | The location policy was configured **backwards** (Include = Sweden), which would have **blocked sign-ins *from* Sweden** | For a "block outside X" policy, the allowed country must be **Excluded**, not Included | Flipped it: **Include Any location, Exclude Allowed countries (Sweden)** | In a Block policy the **include/exclude direction** is the whole logic: "block outside X" = Include Any, Exclude X |
+| 0 | Entra ID **P2 trial "Activate" was greyed out** | New tenants are throttled ~24–48h as anti-fraud | Waited a day and attached a billing profile | New accounts are throttled — patience, not force |
+| 0 | PowerShell **signed into a personal account**; `Get-MgContext` empty | WAM defaulted to a personal Microsoft account | Reconnected with `-TenantId` and the org Global Admin | Always name the tenant in automation |
+| 1–10 | **Couldn't find services** in the menu | The Entra admin center menu is reorganized often | Used the **top search bar** (CA = Entra ID → Conditional Access; Security Defaults = Entra ID → Properties) | Use search, not the menu |
+| 5 | SSPR: **"Contact your administrator"** | User not in scope / settings not propagated | Widened scope to All and waited for propagation | Settings take time to apply |
+| 5 | SSPR: **"You haven't registered for password reset"** | Account only had passkey/Authenticator (sign-in methods) | Registered **Email**, a reset-capable method | Sign-in methods are not reset methods |
+| 5 | **Security questions / SMS not offered** | Converged policy retires security questions; SMS was off | Used **Email** | Modern Entra is passwordless-first |
+| 8 | Risk of a tenant-wide CA lockout | CA policies can lock everyone out | Created a **break-glass admin excluded from CA** first | Build the safety net first |
+| 9 | Couldn't build CA-based MFA | **Security Defaults was on** (mutually exclusive) | Disabled Security Defaults | SD and CA can't both run |
+| 10 | Lars's **temp password rejected** | Already changed earlier | Admin-reset the password | Reset clears a stuck account |
+| 10 | **MFA text code never arrived** | SMS to a non-real lab number | Switched to Email / Authenticator | Use Authenticator/Email for lab MFA |
+| 11 | A **normal browser sign-in got blocked** | Block policy's **Client apps condition left unconfigured** → applied to all clients | Scoped Client apps to Exchange ActiveSync + Other clients | An unscoped Block blocks everything |
+| 12 | Location policy **reversed** (would block *from* Sweden) | Allowed country was Included, not Excluded | Include Any location / Exclude Allowed countries (Sweden) | In a Block policy, include/exclude direction is the whole logic |
+| 14 | `Connect-MgGraph` **"not recognized"** in a fresh window | Graph module installed in PowerShell 7, window was Windows PowerShell 5.1 | Used PowerShell 7 / installed in the current edition | Graph modules are per-edition |
+| 14 | Sign-in blocked: **"account does not exist in tenant 'Himmel AB'"** | Used a **different tenant's ID** (Himmel AB) instead of the lab (Himlen AB) | Connected without `-TenantId` and picked the @HimlenAB account; used the correct ID from Overview | Verify the tenant ID — similar names mislead; omit `-TenantId` to use the home tenant |
+| 14 | Script error: a **GUID "not recognized as a cmdlet"** | Tenant ID assigned **without quotes** — hyphens read as operators | Wrapped it in double quotes | Always quote GUIDs/strings in PowerShell |
 
 _This log is updated every day alongside the changelog._
