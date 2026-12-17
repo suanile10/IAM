@@ -2,6 +2,14 @@
 
 A day-by-day log of this IAM lab. Each entry maps to the project roadmap.
 
+## Day 15 — 2026-12-17 — Identity Protection risk policies (Week 3 start)
+- Reviewed Identity Protection dashboards — **Risky users, Risky sign-ins, Risk detections** — all clean (17 users, no risk, no detections).
+- Built two **risk-based Conditional Access** policies in **Report-only**:
+  - **CA05** — Sign-in risk (High + Medium) -> Require MFA.
+  - **CA06** — User risk (High) -> Require password change.
+- Both exclude break-glass. Used CA (not the legacy Identity Protection policies) per Microsoft's current guidance.
+- Wrote `authentication/identity-protection.md` with the signals Entra scores and the **rationale for every option chosen**.
+
 ## Day 14 — 2026-12-15 — CA policy export (Week 2 closed)
 - Wrote **`Get-CAPolicyReport.ps1`** — exports all Conditional Access policies to `ca-policies.json` + a readable `ca-policies-summary.md` (policy-as-code / audit artifact).
 - Exported all **4 policies** (CA01–CA04); the summary correctly shows CA04 as Report-only.
