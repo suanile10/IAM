@@ -2,6 +2,13 @@
 
 A day-by-day log of this IAM lab. Each entry maps to the project roadmap.
 
+## Day 16 — 2026-12-17 — Simulate & investigate risk
+- Simulated a suspicious sign-in: signed in as test user **Lars** via the **Tor Browser**.
+- **CA03 (block outside Sweden)** blocked access on the foreign exit IP ("You cannot access this right now") — live proof the location policy works.
+- Identity Protection still recorded it independently: Lars flagged **Medium risk**, **"Anonymous IP address"** detection.
+- Walked the investigate -> remediate workflow and **Confirmed user safe** (known benign test) -> risk cleared to green.
+- Wrote `authentication/risk-investigation.md` (analyst runbook + remediation action table).
+
 ## Day 15 — 2026-12-17 — Identity Protection risk policies (Week 3 start)
 - Reviewed Identity Protection dashboards — **Risky users, Risky sign-ins, Risk detections** — all clean (17 users, no risk, no detections).
 - Built two **risk-based Conditional Access** policies in **Report-only**:

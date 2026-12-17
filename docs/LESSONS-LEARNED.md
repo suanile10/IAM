@@ -20,4 +20,7 @@ A running, day-by-day record of every problem hit during this lab — what went 
 | 14 | Sign-in blocked: **"account does not exist in tenant 'Himmel AB'"** | Used a **different tenant's ID** (Himmel AB) instead of the lab (Himlen AB) | Connected without `-TenantId` and picked the @HimlenAB account; used the correct ID from Overview | Verify the tenant ID — similar names mislead; omit `-TenantId` to use the home tenant |
 | 14 | Script error: a **GUID "not recognized as a cmdlet"** | Tenant ID assigned **without quotes** — hyphens read as operators | Wrapped it in double quotes | Always quote GUIDs/strings in PowerShell |
 
+| 16 | Risk-test sign-in blocked — "You cannot access this right now" | **CA03 (block outside Sweden)** caught the foreign Tor exit IP | None needed — working as designed; the risk detection still registered separately | Access block (CA) and risk detection (Identity Protection) are **independent layers** — a blocked sign-in is still scored and investigable |
+| 16 | Risk detection didn't appear in the reports immediately | Identity Protection detections are partly processed **offline** and can lag minutes-to-hours | Waited and refreshed; the "Anonymous IP" detection then appeared under Risky users | Don't expect real-time — risk reports lag |
+
 _This log is updated every day alongside the changelog._
