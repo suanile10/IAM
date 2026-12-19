@@ -2,6 +2,12 @@
 
 A day-by-day log of this IAM lab. Each entry maps to the project roadmap.
 
+## Day 18 — 2026-12-19 — Enterprise app & SAML SSO (Week 3)
+- Added the **Microsoft Entra SAML Toolkit** enterprise app (free test SP for SAML SSO).
+- Configured SAML (IdP side): Identifier, Reply URL (ACS), Sign on URL; reviewed Attributes & Claims (Name ID = UPN); downloaded the Base64 signing certificate + App Federation Metadata URL; recorded Login URL / Entra Identifier / Logout URL.
+- Assigned user **Sunil Lama Tamang** to the app (only assigned users can SSO).
+- Wrote `applications/saml-sso.md` (SSO concept, IdP vs SP, the SAML handshake, full config).
+
 ## Day 17 — 2026-12-19 — App registration & OAuth/OIDC (Week 3)
 - Registered an app (`Himlen-OIDC-Demo`, single-tenant, redirect `https://jwt.ms`); recorded client/tenant IDs and created a client secret (**kept out of Git** as `<CLIENT_SECRET>`).
 - Added delegated Microsoft Graph permissions: `openid`, `profile`, `email`, `User.Read` (no admin consent required).

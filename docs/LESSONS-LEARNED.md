@@ -25,4 +25,6 @@ A running, day-by-day record of every problem hit during this lab — what went 
 
 | 17 | jwt.ms wouldn't load — "Error 403 - web app stopped" | Microsoft's jwt.ms decoder (an Azure web app) was temporarily down | Inspected the token directly in Graph Explorer's **Access token** tab | jwt.ms is a convenience, not required — the Access token tab shows the same token; never paste real tenant tokens into third-party decoders |
 
+| 18 | Couldn't find the **Single sign-on** tab | SSO config lives *inside* the **Enterprise application** (under Manage), not on the gallery view or in App registrations | Opened Enterprise applications -> the app -> Manage -> Single sign-on | SSO is configured on **Enterprise applications**, not App registrations |
+
 _This log is updated every day alongside the changelog._
