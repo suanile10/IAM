@@ -23,4 +23,6 @@ A running, day-by-day record of every problem hit during this lab — what went 
 | 16 | Risk-test sign-in blocked — "You cannot access this right now" | **CA03 (block outside Sweden)** caught the foreign Tor exit IP | None needed — working as designed; the risk detection still registered separately | Access block (CA) and risk detection (Identity Protection) are **independent layers** — a blocked sign-in is still scored and investigable |
 | 16 | Risk detection didn't appear in the reports immediately | Identity Protection detections are partly processed **offline** and can lag minutes-to-hours | Waited and refreshed; the "Anonymous IP" detection then appeared under Risky users | Don't expect real-time — risk reports lag |
 
+| 17 | jwt.ms wouldn't load — "Error 403 - web app stopped" | Microsoft's jwt.ms decoder (an Azure web app) was temporarily down | Inspected the token directly in Graph Explorer's **Access token** tab | jwt.ms is a convenience, not required — the Access token tab shows the same token; never paste real tenant tokens into third-party decoders |
+
 _This log is updated every day alongside the changelog._

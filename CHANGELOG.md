@@ -2,6 +2,12 @@
 
 A day-by-day log of this IAM lab. Each entry maps to the project roadmap.
 
+## Day 17 — 2026-12-19 — App registration & OAuth/OIDC (Week 3)
+- Registered an app (`Himlen-OIDC-Demo`, single-tenant, redirect `https://jwt.ms`); recorded client/tenant IDs and created a client secret (**kept out of Git** as `<CLIENT_SECRET>`).
+- Added delegated Microsoft Graph permissions: `openid`, `profile`, `email`, `User.Read` (no admin consent required).
+- Walked the live OAuth/OIDC flow in **Graph Explorer**: signed in (consent), tenant switched Sample -> Himlen AB, `GET /me` returned **200** with the real profile; inspected the access token (`aud`/`scp`/`name`/`iss`).
+- Wrote `applications/app-registration-oauth-oidc.md` (concept + app + token walkthrough).
+
 ## Day 16 — 2026-12-17 — Simulate & investigate risk
 - Simulated a suspicious sign-in: signed in as test user **Lars** via the **Tor Browser**.
 - **CA03 (block outside Sweden)** blocked access on the foreign exit IP ("You cannot access this right now") — live proof the location policy works.
