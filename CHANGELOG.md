@@ -2,6 +2,11 @@
 
 A day-by-day log of this IAM lab. Each entry maps to the project roadmap.
 
+## Day 19 — 2026-12-20 — Consent framework & app governance (Week 3)
+- Restricted **user consent** to "apps from verified publishers, for selected permissions" (blocks silent consent to unverified/malicious apps). No low-impact permissions classified -> all other consent routes to admin.
+- Enabled the **admin consent workflow**: users can request consent, routed to a reviewer, with email notifications, expiration reminders, and 30-day expiry.
+- Documented the consent model and the **consent-phishing / over-permissioned app** risk in `applications/consent-governance.md`.
+
 ## Day 18 — 2026-12-19 — Enterprise app & SAML SSO (Week 3)
 - Added the **Microsoft Entra SAML Toolkit** enterprise app (free test SP for SAML SSO).
 - Configured SAML (IdP side): Identifier, Reply URL (ACS), Sign on URL; reviewed Attributes & Claims (Name ID = UPN); downloaded the Base64 signing certificate + App Federation Metadata URL; recorded Login URL / Entra Identifier / Logout URL.
