@@ -2,6 +2,11 @@
 
 A day-by-day log of this IAM lab. Each entry maps to the project roadmap.
 
+## Day 20 - 2026-12-22 - Guest (B2B) access
+- Restricted guest directory access and who can invite guests.
+- Invited an external guest and built CA07 (block guests from admin portals); tested the block.
+- Reviewed cross-tenant access defaults. See applications/guest-access.md.
+
 ## Day 19 — 2026-12-20 — Consent framework & app governance (Week 3)
 - Restricted **user consent** to "apps from verified publishers, for selected permissions" (blocks silent consent to unverified/malicious apps). No low-impact permissions classified -> all other consent routes to admin.
 - Enabled the **admin consent workflow**: users can request consent, routed to a reviewer, with email notifications, expiration reminders, and 30-day expiry.
