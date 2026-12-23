@@ -27,4 +27,6 @@ A running, day-by-day record of every problem hit during this lab — what went 
 
 | 18 | Couldn't find the **Single sign-on** tab | SSO config lives *inside* the **Enterprise application** (under Manage), not on the gallery view or in App registrations | Opened Enterprise applications -> the app -> Manage -> Single sign-on | SSO is configured on **Enterprise applications**, not App registrations |
 
+| 20 | Git refused the project folder after a laptop format | The folder belonged to the old Windows account | Added it to Git's safe.directory list | Push often; a reinstall changes who owns your files |
+
 _This log is updated every day alongside the changelog._

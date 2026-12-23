@@ -10,6 +10,8 @@ Operational scripts built against the **Microsoft Graph PowerShell SDK**. Each s
 | `New-AdminUnits.ps1` | Creates 5 department administrative units, adds members, assigns scoped **User Administrators**. Idempotent. | Day 4 |
 | `Get-CAPolicyReport.ps1` | Exports all Conditional Access policies to `ca-policies.json` + a readable `ca-policies-summary.md` (policy-as-code / audit). | Day 14 |
 
+| `Get-StaleGuests.ps1` | Reports guests with no recent successful sign-in. Read-only. | Day 21 |
+
 ## How to run
 ```powershell
 # set $TenantId at the top of the script (in DOUBLE QUOTES), then:

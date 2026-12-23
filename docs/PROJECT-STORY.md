@@ -64,6 +64,14 @@ Week 2 is also where I made — and fixed — my most instructive mistakes. **Tw
 
 ---
 
+## WEEK 3 - Risky sign-ins, apps and visitors
+
+I added rules that react to suspicious logins, then tested them by signing in through the Tor anonymity network. The sign-in was blocked for coming from abroad and also flagged as risky, so I investigated it and cleared it.
+
+Next came apps: I registered one, set up single sign-on for another (configured on the Microsoft side), and limited which apps users can give access to. Finally I invited a guest, kept guests out of the admin pages, and wrote a script that finds forgotten guest accounts.
+
+---
+
 ## My mistakes, collected (lessons learned)
 
 1. **New accounts are throttled** — premium trials can take a day to switch on.

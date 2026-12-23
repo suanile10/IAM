@@ -2,6 +2,10 @@
 
 A day-by-day log of this IAM lab. Each entry maps to the project roadmap.
 
+## Day 21 - 2026-12-23 - Stale guest report (Week 3 closed)
+- Wrote automation/Get-StaleGuests.ps1, a read-only report of guests with no successful sign-in for N days.
+- **Week 3 complete:** risk policies, risk investigation, app registration, SAML SSO, consent and guest access.
+
 ## Day 20 - 2026-12-22 - Guest (B2B) access
 - Restricted guest directory access and who can invite guests.
 - Invited an external guest and built CA07 (block guests from admin portals); tested the block.
