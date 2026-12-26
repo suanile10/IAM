@@ -16,7 +16,7 @@
 # ---------------- CONFIG ----------------
 $TenantId     = 1c42228f-1c5e-49c7-a95f-162998780836     # Entra admin center > search "Overview" > Tenant ID
 $Domain       = ""                     # leave blank to auto-detect your .onmicrosoft.com domain
-$TempPassword = "Himlen#Lab2026!"      # temporary password; users must change at first sign-in
+$TempPassword = "$([guid]::NewGuid())Aa!"
 $AssignP2     = $true                  # set to $false to skip license assignment
 
 # ---------------- ROSTER ----------------

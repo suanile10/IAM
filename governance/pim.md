@@ -1,7 +1,10 @@
-# Privileged Identity Management (PIM) — Just-in-Time Admin
+# Privileged Identity Management (PIM)
 
-**Status:** 🔲 Planned — Day 22–23
-**SC-300 domain:** Plan and implement identity governance
+**Status:** Day 22 complete (activation rules follow on Day 23)
 
-## Objective
-Make an admin role *eligible* rather than *active*, and configure activation controls (MFA, justification, approval, time limit). This is the lab's Privileged Access Management story.
+## Eligible assignment
+| Role | User | Scope | Type | Duration |
+|---|---|---|---|---|
+| User Administrator | Erik Johansson | Directory | Eligible | 1 month |
+
+An eligible user holds no admin power until activating the role, so a stolen account has no standing User Administrator rights. The eligibility also expires.

@@ -29,4 +29,6 @@ A running, day-by-day record of every problem hit during this lab — what went 
 
 | 20 | Git refused the project folder after a laptop format | The folder belonged to the old Windows account | Added it to Git's safe.directory list | Push often; a reinstall changes who owns your files |
 
+| 22 | A published temporary password was in the public repo | It was hard-coded in New-BulkUsers.ps1 | Reset lab users and generate the password in the script | Never commit passwords, even temporary lab ones; Git history keeps them |
+
 _This log is updated every day alongside the changelog._
